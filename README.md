@@ -14,7 +14,7 @@ CouponHub AI is a development-stage project. The core local flows do not require
 
 ## Automated quality and security
 
-See [quality and security automation](docs/QUALITY_AND_SECURITY.md) for weekly dependency updates, CodeQL analysis and backend line/branch coverage reports. Check actual Actions results and security alerts before release.
+See [quality and security automation](docs/QUALITY_AND_SECURITY.md) for manual dependency audits, CodeQL analysis and backend line/branch coverage reports. Check actual Actions results and security alerts before release.
 
 ## What is included
 
