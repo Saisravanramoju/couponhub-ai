@@ -1,6 +1,16 @@
 # CouponHub AI
 
+[![CouponHub CI](https://github.com/Saisravanramoju/couponhub-ai/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Saisravanramoju/couponhub-ai/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 CouponHub AI is an Android coupon wallet backed by ASP.NET Core 9 and PostgreSQL. It supports private coupon imports, Android Sharesheet capture, resumable incomplete drafts, searchable public offers, saved coupons, expiry reminders, on-device screenshot OCR, optional OpenAI-assisted extraction, and personalized recommendations.
+
+## Explore and contribute
+
+- [Architecture](docs/ARCHITECTURE.md) and [API guide](docs/API.md)
+- [Recorded demo](docs/demo/couponhub-ai-demo.mov) (large video; download may be required)
+- [Roadmap](ROADMAP.md), [contributing guide](CONTRIBUTING.md), [code of conduct](CODE_OF_CONDUCT.md) and [security policy](SECURITY.md)
+
+CouponHub AI is a development-stage project. The core local flows do not require an OpenAI API key. The MIT license applies to project-owned code and documentation; third-party components, assets and dependencies retain their applicable terms. Merchant names and offers do not imply endorsement.
 
 ## What is included
 
