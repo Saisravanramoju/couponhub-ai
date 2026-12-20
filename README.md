@@ -2,7 +2,7 @@
 
 [![CouponHub CI](https://github.com/Saisravanramoju/couponhub-ai/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Saisravanramoju/couponhub-ai/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-CouponHub AI is an Android coupon wallet backed by ASP.NET Core 9 and PostgreSQL. It supports private coupon imports, Android Sharesheet capture, resumable incomplete drafts, searchable public offers, saved coupons, expiry reminders, on-device screenshot OCR, optional OpenAI-assisted extraction, and personalized recommendations.
+CouponHub AI is an Android coupon wallet backed by ASP.NET Core 10 (LTS) and PostgreSQL. It supports private coupon imports, Android Sharesheet capture, resumable incomplete drafts, searchable public offers, saved coupons, expiry reminders, on-device screenshot OCR, optional OpenAI-assisted extraction, and personalized recommendations.
 
 ## Explore and contribute
 
@@ -30,7 +30,7 @@ For the backend:
 
 - Git
 - Docker Desktop, or Docker Engine with Docker Compose v2
-- Optional: .NET SDK 9 for running backend tests outside Docker
+- Optional: .NET SDK 10 for running backend tests outside Docker
 
 For Android development:
 
@@ -337,6 +337,19 @@ Confirm that `OPENAI_API_KEY` and `OPENAI_MODEL` are present in `.env`, recreate
 ### Android SDK XML version warning
 
 Update Android Studio's SDK Command-line Tools from **SDK Manager → SDK Tools** so the IDE and command-line packages are from compatible releases.
+
+## Upgrading an existing local installation
+
+For the .NET 10 / EF Core 10 upgrade, back up any non-disposable PostgreSQL data before rebuilding. Keep the existing named volume; do not use `docker compose down -v` unless intentionally deleting data.
+
+```bash
+docker compose config --quiet
+docker compose up --build -d
+docker compose ps -a
+curl http://localhost:8080/health/ready
+```
+
+Check the migration service exited successfully before using the API. No new database schema migration is intentionally included in this framework upgrade. The PostgreSQL integration tests check that existing migrations apply and the model has no pending changes. See [upgrade notes](docs/DOTNET_10_UPGRADE.md) for validation and rollback.
 
 ## Production notes
 
