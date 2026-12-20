@@ -12,6 +12,10 @@ CouponHub AI is an Android coupon wallet backed by ASP.NET Core 10 (LTS) and Pos
 
 CouponHub AI is a development-stage project. The core local flows do not require an OpenAI API key. The MIT license applies to project-owned code and documentation; third-party components, assets and dependencies retain their applicable terms. Merchant names and offers do not imply endorsement.
 
+## Automated quality and security
+
+See [quality and security automation](docs/QUALITY_AND_SECURITY.md) for weekly dependency updates, CodeQL analysis and backend line/branch coverage reports. Check actual Actions results and security alerts before release.
+
 ## What is included
 
 | Area | Behavior |
