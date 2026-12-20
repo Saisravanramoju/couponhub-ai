@@ -6,7 +6,7 @@ This is a proposed development plan, not a release promise or evidence of adopti
 | --- | --- | --- |
 | Open-source foundation | MIT licensing for owned code, contribution and security policies, templates, agent instructions | Maintainer reviews licensing boundaries and merges documentation PR |
 | Reproducible demo | Synthetic coupon catalog, streamlined setup, verified demo | New contributor can run core flows without an AI key |
-| Reliability | Evaluate .NET LTS upgrade, dependency maintenance, coverage and integration tests | Both CI jobs pass; migration and compatibility risks documented |
+| Reliability | Validate .NET 10 LTS upgrade, dependency maintenance, coverage and integration tests | Both CI jobs pass; migration and compatibility risks documented |
 | Recommendation quality | Improve bounded candidate retrieval, add ranking evaluation fixtures | Measurable offline relevance and fallback behavior |
 | Release readiness | Versioned changelog, real-device smoke tests, deployment and privacy guidance | Maintainer publishes a reviewed initial release |
 | Community feedback | Good first issues, onboarding and genuine feedback | Track reported bugs and actionable suggestions; no artificial engagement |

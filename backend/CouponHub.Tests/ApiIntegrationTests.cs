@@ -44,6 +44,19 @@ public sealed class ApiIntegrationTests
         return client;
     }
     [DatabaseFact]
+    public async Task SwaggerDocumentsBearerAuthentication()
+    {
+        await using var factory = new Factory();
+        using var client = factory.CreateClient();
+        using var response = await client.GetAsync("/swagger/v1/swagger.json");
+        response.EnsureSuccessStatusCode();
+        using var document = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+        var bearer = document.RootElement.GetProperty("components").GetProperty("securitySchemes").GetProperty("Bearer");
+        Assert.Equal("http", bearer.GetProperty("type").GetString());
+        Assert.Equal("bearer", bearer.GetProperty("scheme").GetString());
+    }
+
+    [DatabaseFact]
     public async Task AccountsCannotReadSaveModifyOrRecommendOtherUsersPrivateCoupons()
     {
         await using var factory = new Factory();

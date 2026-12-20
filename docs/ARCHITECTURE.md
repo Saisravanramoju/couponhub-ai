@@ -2,7 +2,7 @@
 
 ## Persistence and authorization
 
-The existing .NET 9 Clean Architecture solution remains the base. EF Core applies an owner filter to every normal coupon query: public rows (`owner_id IS NULL`) plus the current account's rows. Admins can manage public coupons and their own imports, but cannot inspect other users' private imports through these endpoints. Every mutation checks ownership or admin role. New coupons are always private, including administrator imports, until explicitly published.
+The .NET 10 LTS Clean Architecture solution remains the base. EF Core applies an owner filter to every normal coupon query: public rows (`owner_id IS NULL`) plus the current account's rows. Admins can manage public coupons and their own imports, but cannot inspect other users' private imports through these endpoints. Every mutation checks ownership or admin role. New coupons are always private, including administrator imports, until explicitly published.
 
 Accounts use ASP.NET Core's password hasher. Sessions contain 256 random bits; only a SHA-256 hash is stored server-side. Android encrypts the session with an Android Keystore AES-GCM key and disables app backups. Logout revokes the current server token and clears local cache, reminders and session state. The Room coupon cache is app-private storage, not an encrypted database, and cached coupons are labeled stale when offline.
 
