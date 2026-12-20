@@ -1,6 +1,6 @@
 # Delivery status
 
-Implementation is on `feature/complete-couponhub-ai` in pull request #8.
+This document records historical Phase 1 verification from September 2026 ([PR #8](https://github.com/Saisravanramoju/couponhub-ai/pull/8)). Phase 2 cross-app capture was subsequently merged in [PR #9](https://github.com/Saisravanramoju/couponhub-ai/pull/9); see [PHASE_2_CAPTURE.md](PHASE_2_CAPTURE.md). These historical observations are not a fresh CI or production verification. Check [current CI runs](https://github.com/Saisravanramoju/couponhub-ai/actions/workflows/ci.yml) for the latest results.
 
 ## Verified locally
 
@@ -28,9 +28,9 @@ The previous CI runs exposed three problems:
 
 The follow-up changes defer database connection-string resolution until the EF Core context is created, provide the CI application and test connection strings explicitly, await the coupon lookup and translate a missing result to `NotFoundException`, use `android-actions/setup-android@v4` with explicit SDK 35 packages, and execute the committed Gradle wrapper.
 
-## Merge gate
+## Verification gate for future changes
 
-Merge only after the updated GitHub Actions run is green for both jobs:
+Before merging future changes, verify the applicable GitHub Actions run is green for both jobs:
 
 - backend restore, Release build, and all tests against PostgreSQL 17;
 - Android debug build, lint, unit tests, and debug APK artifact.
