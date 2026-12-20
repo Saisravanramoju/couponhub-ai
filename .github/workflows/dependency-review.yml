@@ -1,0 +1,48 @@
+name: Manual dependency audit
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Restore backend
+        run: dotnet restore backend/CouponHub.sln
+      - name: Report outdated and vulnerable NuGet packages
+        shell: bash
+        run: |
+          mkdir -p "${RUNNER_TEMP}/dependency-audit"
+          set -o pipefail
+          dotnet list backend/CouponHub.sln package --outdated | tee "${RUNNER_TEMP}/dependency-audit/nuget-outdated.txt"
+          dotnet list backend/CouponHub.sln package --vulnerable --include-transitive | tee "${RUNNER_TEMP}/dependency-audit/nuget-vulnerable.txt"
+      - name: Record Android, Docker and Actions dependency declarations
+        shell: bash
+        run: |
+          mkdir -p "${RUNNER_TEMP}/dependency-audit"
+          {
+            echo '=== Android dependency declarations ==='
+            cat android/build.gradle.kts android/app/build.gradle.kts android/gradle/wrapper/gradle-wrapper.properties
+            echo '=== Docker base images ==='
+            grep '^FROM ' Dockerfile
+            echo '=== Compose service images ==='
+            grep -E '^[[:space:]]*image:' compose.yaml
+            echo '=== GitHub Actions references ==='
+            grep -hE 'uses:' .github/workflows/*.yml
+          } > "${RUNNER_TEMP}/dependency-audit/other-dependency-inventory.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dependency-audit
+          path: ${{ runner.temp }}/dependency-audit/
+          if-no-files-found: warn

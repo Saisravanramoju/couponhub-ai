@@ -17,6 +17,8 @@ Applies throughout CouponHub AI unless a more specific AGENTS.md exists. Read RE
 
 Never commit secrets or private user data; use .env.example placeholders and synthetic fixtures. Do not embed OpenAI keys in Android. Preserve private coupon isolation, explicit AI consent, on-device OCR and manual review. Do not introduce silent screenshots, background clipboard access or accessibility-based capture. Validate model output and keep deterministic ranking fallback. Do not add dependencies or schema changes without justification; include migration and rollback considerations when applicable. Do not rewrite history, push directly to main or merge PRs without explicit authorization.
 
+Dependency upgrades are maintainer-initiated only. Do not introduce scheduled dependency-update bots, automatic upgrade PRs or automatic merging. Use the manual dependency audit and explicit version selection, then verify compatibility and licensing in a reviewed PR.
+
 ## Validation
 
 Run relevant checks from the root:

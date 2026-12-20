@@ -1,8 +1,14 @@
 # Automated quality and security
 
-## Dependency maintenance
+## Dependency maintenance (manual only)
 
-Dependabot configuration requests weekly NuGet, Gradle, Docker and GitHub Actions updates. Review proposed changes, release notes and CI before merging. EF Core and Npgsql updates are grouped to reduce incompatible provider combinations; grouping does not guarantee compatibility. Major upgrades require explicit compatibility review. No auto-merge is configured. Enable Dependabot alerts and security updates in repository settings if not already active.
+No scheduled version-update bot is configured. The maintainer initiates dependency changes and reviews each update in a separate PR. Keep .NET 10 LTS, EF Core/Npgsql compatibility, Android toolchain compatibility and existing package licensing requirements in mind.
+
+To request an audit, open Actions > Manual dependency audit > Run workflow. This read-only workflow runs only on manual dispatch. It reports outdated direct NuGet packages and vulnerable direct/transitive NuGet packages, and inventories Android, Docker and GitHub Actions dependency declarations. The inventory is not an automated availability or vulnerability scan for those ecosystems; check upstream release notes and advisories separately. Download the dependency-audit artifact. No dependencies are upgraded and no commits or PRs are created by the workflow.
+
+For an actual upgrade, choose explicit versions after reviewing compatibility, security advisories and licensing, then update dependency declarations in a dedicated branch, run build/tests and open a maintainer-reviewed PR. Never auto-merge.
+
+In repository Settings > Code security (or Advanced Security), disable Dependabot version updates, security updates and any automatic dependency update rules if enabled. Keep Dependabot alerts enabled for vulnerability visibility without automatic PR creation. These repository settings are separate from deleting the configuration file. Triage security alerts promptly and patch manually.
 
 ## CodeQL
 
@@ -21,4 +27,4 @@ Set COUPONHUB_TEST_DB and ConnectionStrings__DefaultConnection to a disposable P
 
 ## Review checklist
 
-Confirm both existing CI jobs, both CodeQL language jobs, the coverage summary and artifact. Confirm Dependabot recognizes all four ecosystems after merge. Triage findings before release. These configurations do not themselves prove a clean vulnerability scan or a particular coverage percentage.
+Confirm both existing CI jobs, both CodeQL language jobs, the coverage summary and artifact. Confirm the manual dependency audit can be dispatched after merge and no automatic update rules remain enabled. Triage findings before release. These configurations do not themselves prove a clean vulnerability scan or a particular coverage percentage.
