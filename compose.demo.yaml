@@ -1,0 +1,41 @@
+# Standalone demo only: never combine with compose.yaml.
+name: couponhub-demo
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: couponhub_demo
+      POSTGRES_USER: couponhub_demo
+      POSTGRES_PASSWORD: ${COUPONHUB_DEMO_DB_PASSWORD:?Set a separate demo database password}
+    volumes:
+      - demo-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U couponhub_demo -d couponhub_demo"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+  migrate:
+    build: .
+    image: couponhub-demo-local:dev
+    command: ["--migrate"]
+    environment:
+      ConnectionStrings__DefaultConnection: Host=db;Database=couponhub_demo;Username=couponhub_demo;Password=${COUPONHUB_DEMO_DB_PASSWORD}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+  api:
+    image: couponhub-demo-local:dev
+    ports:
+      - "127.0.0.1:8081:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__DefaultConnection: Host=db;Database=couponhub_demo;Username=couponhub_demo;Password=${COUPONHUB_DEMO_DB_PASSWORD}
+      AI__ApiKey: ""
+      AI__Model: ""
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+volumes:
+  demo-data:
