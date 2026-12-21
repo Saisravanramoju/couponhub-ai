@@ -106,6 +106,10 @@ PostgreSQL is exposed only on the local machine at `127.0.0.1:5433`. Database to
 - Username: `couponhub`
 - Password: the value of `POSTGRES_PASSWORD` in `.env`
 
+## Try an isolated synthetic demo
+
+Follow the [synthetic demo guide](docs/SYNTHETIC_DEMO.md) to start a separate local Compose project, seed fictional offers, and exercise search, recommendations and the wallet without an OpenAI key. The demo uses a separate database volume and loopback port 8081; normal startup and existing data are unchanged.
+
 ## Create the first administrator
 
 Create the administrator before registering the same email through the app:
